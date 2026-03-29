@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.3/dist/dotlottie-wc.js" type="module"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Chandini Deepika - Portfolio</title>
+    <style>
+        /* Loader Styles */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-title {
+            color: #ffc107;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #ffc107, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #ffc107 !important;
+        }
+
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        #home {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-image {
+            flex: 0 0 auto;
+        }
+
+        .profile-pic {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffc107;
+            box-shadow: 0 8px 32px rgba(255, 193, 7, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffc107, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            margin-top: 2rem;
+        }
+
+        .btn-hero {
+            margin: 0 10px;
+            padding: 12px 30px;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+        }
+
+        .btn-hero:hover {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.9), rgba(255, 193, 7, 0.8));
+            color: #000000;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        #about {
+            background-color: #0f0f0f;
+            min-height: 120vh;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #ffc107;
+        }
+
+        .about-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .about-info {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 193, 7, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent, rgba(255, 193, 7, 0.1));
+            border-radius: 20px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .about-info:hover {
+            border-color: #ffc107;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 193, 7, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .about-info p {
+            margin: 0.5rem 0;
+            color: #ffffff;
+        }
+
+        .about-buttons {
+            margin-top: 2rem;
+        }
+
+        /* Education Section Styles */
+        .education-section {
+            margin-top: 4rem;
+            padding: 3rem 0;
+        }
+
+        .education-title {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ffc107;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .education-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc107, #ff6b6b);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        .education-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ffc107;
+            box-shadow: 0 15px 50px rgba(255, 193, 7, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .education-degree {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0;
+            flex: 1;
+        }
+
+        .education-year {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+            color: #ffc107;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #ffc107;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+        }
+
+        .education-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .education-institution {
+            font-size: 1.1rem;
+            color: #ffc107;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .education-location {
+            font-size: 1rem;
+            color: #cccccc;
+            margin: 0;
+        }
+
+        .education-performance {
+            font-size: 0.95rem;
+            color: #ffffff;
+            margin: 0;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.08));
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            display: inline-block;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .offline-activities {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .stats-section {
+            background-color: #1a1a1a;
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #cccccc;
+        }
+
+        #skills {
+            background-color: #0f0f0f;
+        }
+
+        .skills-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+
+        .skills-category {
+            flex: 1;
+            min-width: 280px;
+            margin-bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 193, 7, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent, rgba(255, 193, 7, 0.1));
+            border-radius: 20px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .skills-category:hover {
+            border-color: #ffc107;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 193, 7, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .skills-category-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffc107;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .skills-category-title i {
+            font-size: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent, rgba(255, 193, 7, 0.1));
+            border-radius: 15px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+            box-shadow: 0 12px 40px rgba(255, 193, 7, 0.2);
+            border-color: #ffc107;
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            position: relative;
+            z-index: 2;
+        }
+
+        #projects {
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            padding: 100px 20px;
+        }
+
+        #projects .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        #projects .row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: nowrap;
+        }
+
+        /* Modern Project Cards */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card-modern {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc107, #ff6b6b);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .project-card-modern:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ffc107;
+            box-shadow: 0 20px 60px rgba(255, 193, 7, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            color: #ffc107;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .project-category {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+            color: #ffc107;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #ffc107;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+        }
+
+        .project-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card-modern .project-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .project-card-modern .project-description {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.08));
+            color: #ffc107;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 193, 7, 0.15));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);
+        }
+
+        .project-footer {
+            text-align: center;
+        }
+
+        .project-link {
+            color: #ffc107;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid #ffc107;
+            background: transparent;
+            transition: all 0.4s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-link:hover::before {
+            left: 100%;
+        }
+
+        .project-link:hover {
+            color: #000000;
+            background: #ffc107;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .project-card-modern {
+                padding: 1.5rem;
+            }
+
+            .project-card-modern .project-title {
+                font-size: 1.3rem;
+            }
+
+            .project-icon {
+                font-size: 2rem;
+            }
+        }
+
+        #contact {
+            background-color: #0f0f0f;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-control {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            color: #ffffff;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+            border-color: #ffc107;
+            color: #ffffff;
+            box-shadow: 0 0 0 0.3rem rgba(255, 193, 7, 0.15), 0 8px 32px rgba(255, 193, 7, 0.2);
+        }
+
+        .form-label {
+            color: #cccccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-submit {
+            background-color: #ffc107;
+            color: #000000;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #ffb300;
+            transform: translateY(-2px);
+        }
+
+        /* Success Message Styles */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.95), rgba(255, 193, 7, 0.85));
+            color: #000000;
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 193, 7, 0.4);
+            z-index: 10000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffc107;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .success-message::before {
+            content: '✓';
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #000000;
+        }
+
+        .footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #cccccc;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .social-links {
+            margin-top: 3rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+        }
+
+        .social-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+            color: #000000;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+        }
+
+        .linkedin-btn:hover {
+            background-color: #0077b5;
+            border-color: #0077b5;
+            color: #ffffff;
+        }
+
+        .gmail-btn:hover {
+            background-color: #ea4335;
+            border-color: #ea4335;
+            color: #ffffff;
+        }
+
+        .github-btn:hover {
+            background-color: #333333;
+            border-color: #333333;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader-container" id="loader">
+        <div class="loader-content">
+            <h2 class="loader-title">Welcome to My Portfolio</h2>
+            <dotlottie-wc src="https://lottie.host/ae831568-aa7d-485c-964b-b7b1d69f65a6/HIq9eO3py0.lottie"
+                style="width: 300px; height: 300px;" autoplay loop></dotlottie-wc>
+        </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">PORTFOLIO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Hello ! I'm CHANDINI DEEPIKA GUBBALA</h1>
+                    <p class="hero-subtitle"> Building digital experiences at the intersection of logic and design. As a
+                        3rd-year B.Tech student, I spend my time turning lines of code into interactive, user-friendly
+                        applications. I’m always looking for the next challenge to sharpen my skills and create
+                        something meaningful.</p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn-hero">ABOUT ME</a>
+                        <a href="#contact" class="btn-hero">HIRE ME</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="../BVC/images/bgimg2.jpeg" alt="Profile" class="profile-pic">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">ABOUT ME </h2>
+                <div class="about-info">
+                    <h3 class="about-title"></h3>
+                    <p class="about-description">
+                        "Dynamic, creative, and data-driven—I thrive at the intersection of logic and design. As an AI
+                        and Data Science student, I don’t just build models; I build solutions that prioritize the user.
+                        Whether I’m analyzing complex datasets or crafting responsive web interfaces, my goal is always
+                        the same: to create technology that feels seamless and purposeful. I’m currently exploring
+                        cutting-edge AI technologies and looking for the next challenge where innovation meets
+                        excellence."
+
+                    </p>
+                    <p><strong>Name:</strong> CHANDINI DEEPIKA GUBBALA</p>
+                    <p><strong>Email:</strong> chandinideepika123@gmail.com</p>
+                    <p><strong>Address:</strong> Amalapuram,AP</p>
+                    <p><strong>Phone:</strong> +91 8985xxxx32</p>
+                </div>
+                <div class="about-buttons">
+                    <a href="#" onclick="downloadCV()" class="btn-hero">DOWNLOAD CV</a>
+                    <a href="#contact" class="btn-hero">HIRE ME</a>
+                </div>
+
+                <!-- Education Section -->
+                <div class="education-section mt-5">
+                    <h3 class="education-title">EDUCATION</h3>
+                    <div class="education-container">
+                        <div class="education-item">
+                            <div class="education-header">
+                                <h4 class="education-degree">B.Tech in Artificial Intelligence and Data Science</h4>
+                                <span class="education-year">2023 - 2027</span>
+                            </div>
+                            <div class="education-details">
+                                <p class="education-institution">Bonam Venkata Chalamayya Engineering College</p>
+                                <p class="education-location">Odalarevu, Andhra Pradesh</p>
+                                <p class="education-performance">CGPA: 9.01</p>
+                            </div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-header">
+                                <h4 class="education-degree">Intermediate (MPC)</h4>
+                                <span class="education-year">2021 - 2023</span>
+                            </div>
+                            <div class="education-details">
+                                <p class="education-institution">Aditya Junior College</p>
+                                <p class="education-location">Amalapuram, Andhra Pradesh</p>
+                                <p class="education-performance">Percentage: 93%</p>
+                            </div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-header">
+                                <h4 class="education-degree">SSC (10th Grade)</h4>
+                                <span class="education-year">2020 - 2021</span>
+                            </div>
+                            <div class="education-details">
+                                <p class="education-institution">Arsha Vijnana Bharathi School</p>
+                                <p class="education-location">Komaragiripatnam, Andhra Pradesh</p>
+                                <p class="education-performance">GPA: 9.8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">SKILLS</h2>
+            
+            <div class="skills-row">
+                <!-- Programming Languages -->
+                <div class="skills-category">
+                    <h3 class="skills-category-title">
+                        <i class="fas fa-code"></i> Programming Languages
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">🐍</div>
+                            <div class="skill-name">Python</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">☕</div>
+                            <div class="skill-name">Java</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">⚡</div>
+                            <div class="skill-name">JavaScript</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🗄️</div>
+                            <div class="skill-name">SQL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="skills-category">
+                    <h3 class="skills-category-title">
+                        <i class="fas fa-globe"></i> Web Technologies
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">🌐</div>
+                            <div class="skill-name">HTML</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🎨</div>
+                            <div class="skill-name">CSS</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🅱️</div>
+                            <div class="skill-name">Bootstrap</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">⚛️</div>
+                            <div class="skill-name">ReactJS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Development Tools -->
+                <div class="skills-category">
+                    <h3 class="skills-category-title">
+                        <i class="fas fa-tools"></i> Development Tools
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">📝</div>
+                            <div class="skill-name">VS Code</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🔧</div>
+                            <div class="skill-name">Git</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">📊</div>
+                            <div class="skill-name">Jupyter</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🎯</div>
+                            <div class="skill-name">Postman</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🐙</div>
+                            <div class="skill-name">GitHub</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Libraries & Frameworks -->
+                <div class="skills-category">
+                    <h3 class="skills-category-title">
+                        <i class="fas fa-cube"></i> Libraries & Frameworks
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">🤖</div>
+                            <div class="skill-name">Scikit-learn</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">📈</div>
+                            <div class="skill-name">NumPy</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">📊</div>
+                            <div class="skill-name">Pandas</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">🗣️</div>
+                            <div class="skill-name">NLTK</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">PROJECTS</h2>
+            <div class="projects-container">
+                <div class="project-card-modern">
+                    <div class="project-header">
+                        <div class="project-icon">🤖</div>
+                        <div class="project-category">AI/ML</div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Spam News Detection</h3>
+                        <p class="project-description">
+                            Machine learning model that identifies and filters spam news articles using NLP techniques
+                            and text classification algorithms.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-item">Python</span>
+                            <span class="tech-item">NLTK</span>
+                            <span class="tech-item">Scikit-learn</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <a href="https://github.com/cHandiniiDeepika/AI_Major_Proj2.git" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card-modern">
+                    <div class="project-header">
+                        <div class="project-icon">📊</div>
+                        <div class="project-category">Data Science</div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">K-Means Clustering</h3>
+                        <p class="project-description">
+                            Unsupervised machine learning algorithm for customer segmentation and data pattern
+                            recognition.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-item">Python</span>
+                            <span class="tech-item">NumPy</span>
+                            <span class="tech-item">Pandas</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <a href="https://github.com/cHandiniiDeepika/AI_Mini_Proj1.git" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card-modern">
+                    <div class="project-header">
+                        <div class="project-icon">🌐</div>
+                        <div class="project-category">Web Development</div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Smart India Hackathon</h3>
+                        <p class="project-description">
+                            Innovative solution for digital transformation and smart city initiatives using web
+                            technologies.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-item">HTML</span>
+                            <span class="tech-item">CSS</span>
+                            <span class="tech-item">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <a href="#" class="project-link">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <h2 class="section-title">GET IN TOUCH</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Your Email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">SEND MESSAGE</button>
+                </form>
+
+                <!-- Social Links -->
+                <div class="social-links mt-4 text-center">
+                    <h4 class="mb-3">Connect With Me</h4>
+                    <div class="social-buttons">
+                        <a href="https://www.linkedin.com/in/chandinigubbala?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            target="_blank" class="social-btn linkedin-btn">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/cHandiniiDeepika" target="_blank" class="social-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="mailto:chandinideepika123@gmail.com" class="social-btn gmail-btn">
+                            <i class="fas fa-envelope"></i> Gmail
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 CHANDINI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <!-- Contact Form Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const contactForm = document.querySelector('form');
+            const submitBtn = document.querySelector('.btn-submit');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form values
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+
+                    // Validate form
+                    if (!name || !email || !message) {
+                        alert('Please fill in all fields');
+                        return;
+                    }
+
+                    // Show success message
+                    showSuccessMessage();
+
+                    // Reset form
+                    contactForm.reset();
+
+                    // Log form data (in real app, this would be sent to server)
+                    console.log('Form submitted:', { name, email, message });
+                });
+            }
+
+            function showSuccessMessage() {
+                // Create success message element
+                const successDiv = document.createElement('div');
+                successDiv.className = 'success-message';
+                successDiv.innerHTML = `
+                    <div>Message Sent Successfully!</div>
+                    <small>We'll get back to you soon.</small>
+                `;
+
+                // Add to body
+                document.body.appendChild(successDiv);
+
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    successDiv.style.opacity = '0';
+                    setTimeout(() => {
+                        if (successDiv.parentNode) {
+                            successDiv.parentNode.removeChild(successDiv);
+                        }
+                    }, 500);
+                }, 3000);
+            }
+        });
+
+        // CV Download Function
+        function downloadCV() {
+            // Method: Create and force download with proper MIME type
+            try {
+                // Create the CV content as a data URL
+                const cvHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHANDINI DEEPIKA - CV</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .name {
+            font-size: 2.5rem;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        .contact {
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #ffc107;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .education-item, .skill-item, .project-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fff;
+            border-left: 3px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="name">CHANDINI DEEPIKA</h1>
+        <p>AI & Data Science Student | Web Developer</p>
+    </div>
+    
+    <div class="contact">
+        <p><strong>Email:</strong> chandinideepika123@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8985xxxx32</p>
+        <p><strong>Location:</strong> Amalapuram, Andhra Pradesh</p>
+    </div>
+    
+    <div class="section">
+        <h2>EDUCATION</h2>
+        <div class="education-item">
+            <p><strong>B.Tech in Artificial Intelligence and Data Science</strong> (2023-2027)</p>
+            <p>Bonam Venkata Chalamayya Engineering College, Odalarevu</p>
+            <p>CGPA: 9.01</p>
+        </div>
+        <div class="education-item">
+            <p><strong>Intermediate (MPC)</strong> (2021-2023)</p>
+            <p>Aditya Junior College, Amalapuram</p>
+            <p>Percentage: 93%</p>
+        </div>
+        <div class="education-item">
+            <p><strong>SSC (10th Grade)</strong> (2020-2021)</p>
+            <p>Arsha Vijnana Bharathi School, Komaragiripatnam</p>
+            <p>GPA: 9.8</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>SKILLS</h2>
+        <div class="skill-item">
+            <p><strong>Programming:</strong> Python, Java, JavaScript, SQL</p>
+        </div>
+        <div class="skill-item">
+            <p><strong>Web Technologies:</strong> HTML, CSS, ReactJS, Bootstrap</p>
+        </div>
+        <div class="skill-item">
+            <p><strong>Tools:</strong> Git, VS Code, Jupyter Notebook</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>PROJECTS</h2>
+        <div class="project-item">
+            <p><strong>Spam News Detection</strong> - Machine Learning Model</p>
+            <p>NLP techniques and text classification algorithms using Python, NLTK, Scikit-learn</p>
+        </div>
+        <div class="project-item">
+            <p><strong>K-Means Clustering</strong> - Data Science Project</p>
+            <p>Customer segmentation using Python, NumPy, Pandas</p>
+        </div>
+        <div class="project-item">
+            <p><strong>Smart India Hackathon</strong> - Web Development</p>
+            <p>Digital transformation solution using HTML, CSS, JavaScript, Bootstrap</p>
+        </div>
+    </div>
+</body>
+</html>`;
+
+                // Create blob with proper MIME type
+                const blob = new Blob([cvHTML], {
+                    type: 'text/html;charset=utf-8'
+                });
+
+                // Create download URL
+                const url = URL.createObjectURL(blob);
+
+                // Create download link
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'CHANDINI_DEEPIKA_CV.html';
+                link.style.display = 'none';
+
+                // Add to document and trigger download
+                document.body.appendChild(link);
+                link.click();
+
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                }, 100);
+
+                // Show success message
+                showDownloadConfirmation();
+
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('Download failed. Please try right-clicking the CV file and selecting "Save link as..."');
+            }
+        }
+
+        function showDownloadConfirmation() {
+            // Create download confirmation message
+            const confirmDiv = document.createElement('div');
+            confirmDiv.className = 'success-message';
+            confirmDiv.innerHTML = `
+                <div>CV Downloaded Successfully!</div>
+                <small>Check your Downloads folder to open the file.</small>
+            `;
+
+            // Add to body
+            document.body.appendChild(confirmDiv);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                confirmDiv.style.opacity = '0';
+                setTimeout(() => {
+                    if (confirmDiv.parentNode) {
+                        confirmDiv.parentNode.removeChild(confirmDiv);
+                    }
+                }, 500);
+            }, 3000);
+        }
+    </script>
+
+    <!-- Loader Script -->
+    <script>
+        // Hide loader after 3 seconds
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(function () {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
